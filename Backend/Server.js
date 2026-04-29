@@ -1,8 +1,13 @@
+import dns from 'dns';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import http from 'http';
 import mongoose from 'mongoose';
+
+// Fix for MongoDB SRV lookup failure on IPv6 networks (Jio/Reliance)
+dns.setDefaultResultOrder('ipv4first');
+dns.setServers(['8.8.8.8', '8.8.4.4', '1.1.1.1']);
 import { Server } from 'socket.io';
 import roomRoutes from './routes/roomRoutes.js';
 import { socketHandler } from './socket.js';
@@ -12,7 +17,7 @@ const app = express();
 const server = http.createServer(app);
 const PORT = process.env.PORT || 5000;
 
-const allowedOrigin = "https://streamsyncc.vercel.app";
+const allowedOrigin = ["https://streamsyncc.vercel.app", "http://localhost:5173"];
 
 const io = new Server(server, {
   cors: {
