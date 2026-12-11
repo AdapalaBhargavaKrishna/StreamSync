@@ -251,7 +251,7 @@ const Room = () => {
   };
 
   return (
-    <div className='bg-purple-50 dark:bg-neutral-950 min-h-screen'>
+    <div className="studio watch-room">
       <Toaster position="top-center" />
 
       <RoomHeader
@@ -264,7 +264,7 @@ const Room = () => {
         isDark={isDark}
       />
 
-      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-7 pb-20 lg:pb-0'>
+      <main className="watch-layout mt-7 pb-10">
         {!isMobile ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="col-span-1 lg:col-span-2 flex flex-col gap-6">
@@ -299,32 +299,30 @@ const Room = () => {
               transition={{ delay: 0.2 }}
               className="col-span-1"
             >
-              <div className="rounded-lg h-full flex flex-col">
-                <div className="flex border-b dark:border-neutral-700">
+              <div className="studio-surface watch-sidebar">
+                <div className="watch-tabs" role="group" aria-label="Room activity">
                   <motion.button
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    onClick={() => setActiveTab('chat')}
-                    className={`flex-1 py-3 flex items-center justify-center gap-2 font-medium text-sm transition-colors ${activeTab === 'chat' ? 'text-purple-500 border-b-2 border-purple-500' : 'text-gray-500 dark:text-gray-400'}`}
+                    onClick={() => setActiveMobileTab('chat')}
+                    aria-pressed={activeMobileTab !== 'users'}
                   >
-                    <img src={chatsvg} className="w-5 h-5" alt="Chat" />
+                    <img src={chatsvg} className="w-5 h-5" alt="" />
                     <span>Chat</span>
                   </motion.button>
                   <motion.button
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    onClick={() => setActiveTab('users')}
-                    className={`flex-1 py-3 flex items-center justify-center gap-2 font-medium text-sm transition-colors ${activeTab === 'users' ? 'text-purple-500 border-b-2 border-purple-500' : 'text-gray-500 dark:text-gray-400'}`}
+                    onClick={() => setActiveMobileTab('users')}
+                    aria-pressed={activeMobileTab === 'users'}
                   >
-                    <img src={userssvg} className="w-5 h-5" alt="Users" />
+                    <img src={userssvg} className="w-5 h-5" alt="" />
                     <span>Users ({roomData?.users?.length || 0})</span>
                   </motion.button>
                 </div>
 
-                <div className="flex-1 overflow-hidden relative">
-                  <motion.div
-                    className={`absolute inset-0 transition-all duration-300 ease-in-out ${activeTab === 'chat' ? 'translate-x-0' : '-translate-x-full'}`}
-                  >
+                <div className="min-w-0">
+                  {activeMobileTab !== 'users' ? (
                     <ChatSection
                       messages={messages}
                       messageInput={messageInput}
@@ -332,17 +330,13 @@ const Room = () => {
                       sendMessage={sendMessage}
                       messagesEndRef={messagesEndRef}
                     />
-                  </motion.div>
-
-                  <motion.div
-                    className={`absolute inset-0 transition-all duration-300 ease-in-out ${activeTab === 'users' ? 'translate-x-0' : 'translate-x-full'}`}
-                  >
+                  ) : (
                     <UsersList
                       roomData={roomData}
                       isHost={isHost}
                       handleKick={handleKick}
                     />
-                  </motion.div>
+                  )}
                 </div>
               </div>
             </motion.div>
@@ -377,7 +371,7 @@ const Room = () => {
             roomId={roomId}
           />
         )}
-      </div>
+      </main>
 
       <ExitModal
         showExitModal={showExitModal}

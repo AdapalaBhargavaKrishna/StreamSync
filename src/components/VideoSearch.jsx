@@ -25,26 +25,26 @@ export const VideoSearch = ({
       animate="visible"
       variants={{ hidden: { y: 20, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 0.3 } } }}
       transition={{ delay: 0.1 }}
-      className="w-full bg-white/85 dark:bg-neutral-800/90 rounded-xl p-5 sm:p-7"
+      className="studio-surface w-full p-5 sm:p-7"
     >
-      <h1 className='font-semibold text-lg dark:text-white mb-4'>Add YouTube Video</h1>
+      <h1 className='font-semibold text-lg dark:text-white mb-4'>Add a YouTube video</h1>
       <div className='flex gap-2 mt-2 flex-wrap'>
         <motion.button
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => setActiveTab('search')}
-          className={`rounded-lg px-3 py-2 font-semibold text-sm items-center gap-2 flex ${activeTab === 'search' ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white' : 'bg-neutral-200 dark:bg-neutral-700 text-black dark:text-white'}`}
+          className={`rounded-lg px-3 py-2 font-semibold text-sm items-center gap-2 flex ${activeTab === 'search' ? 'bg-[var(--action)] text-[#17220e]' : 'bg-[var(--inset)] text-[var(--ink)]'}`}
         >
-          <img src={searchsvg} className={`w-4 h-4 ${activeTab === 'search' ? 'invert' : 'dark:invert'} `} alt="" />
+          <img src={searchsvg} className={`w-4 h-4 ${activeTab === 'search' ? 'brightness-0' : 'dark:invert'} `} alt="" />
           <span>Search Youtube</span>
         </motion.button>
         <motion.button
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => setActiveTab('url')}
-          className={`rounded-lg px-3 py-2 font-semibold text-sm items-center gap-2 flex ${activeTab === 'url' ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white' : 'bg-neutral-200 dark:bg-neutral-700 text-black dark:text-white'}`}
+          className={`rounded-lg px-3 py-2 font-semibold text-sm items-center gap-2 flex ${activeTab === 'url' ? 'bg-[var(--action)] text-[#17220e]' : 'bg-[var(--inset)] text-[var(--ink)]'}`}
         >
-          <img src={linksvg} className={`w-4 h-4 ${activeTab === 'url' ? 'invert' : 'dark:invert'} `} alt="" />
+          <img src={linksvg} className={`w-4 h-4 ${activeTab === 'url' ? 'brightness-0' : 'dark:invert'} `} alt="" />
           <span>YouTube URL</span>
         </motion.button>
       </div>
@@ -67,11 +67,11 @@ export const VideoSearch = ({
             value={youtubeSearch}
             onChange={(e) => setYoutubeSearch(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && fetchYouTubeVideos()}
-            className='w-full pl-10 pr-24 p-2 border border-gray-300 dark:border-neutral-600 dark:bg-neutral-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500'
+            className='w-full pl-10 pr-24 p-2 watch-input rounded-lg min-h-[44px]'
           />
           <motion.button
             onClick={fetchYouTubeVideos}
-            className="absolute right-2 top-1/2 -translate-y-1/2 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-4 py-1.5 rounded-md text-sm transition"
+            className="absolute right-2 top-1/2 -translate-y-1/2 studio-primary !min-h-0 text-sm transition"
           >
             Search
           </motion.button>
@@ -95,11 +95,11 @@ export const VideoSearch = ({
             placeholder="Enter YouTube URL..."
             value={youtubeURL}
             onChange={(e) => setYoutubeURL(e.target.value)}
-            className='w-full pl-10 pr-24 p-2 border border-gray-300 dark:border-neutral-600 dark:bg-neutral-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500'
+            className='w-full pl-10 pr-24 p-2 watch-input rounded-lg min-h-[44px]'
           />
           <motion.button
             onClick={handleAddVideo}
-            className="absolute right-2 top-1/2 -translate-y-1/2 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-4 py-1.5 rounded-md text-sm transition"
+            className="absolute right-2 top-1/2 -translate-y-1/2 studio-primary !min-h-0 text-sm transition"
           >
             Add Video
           </motion.button>
@@ -111,7 +111,7 @@ export const VideoSearch = ({
           initial="hidden"
           animate="visible"
           variants={{ hidden: { y: 20, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 0.3 } } }}
-          className='bg-white dark:bg-neutral-700 mt-4 p-4 border dark:border-neutral-600 rounded-lg relative'
+          className='bg-[var(--inset)] mt-4 p-4 border border-[var(--line)] rounded-lg relative'
         >
           <div className="flex justify-between items-center mb-2">
             <h1 className="dark:text-white">Search Results</h1>

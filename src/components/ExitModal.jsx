@@ -23,10 +23,10 @@ export const ExitModal = ({ showExitModal, setShowExitModal, isHost, handleExitC
               damping: 20,
               stiffness: 300
             }}
-            className="relative bg-gradient-to-br from-white to-gray-50 dark:from-neutral-800 dark:to-neutral-900 rounded-2xl shadow-2xl max-w-md w-full p-8 overflow-hidden"
+            className="relative studio-surface shadow-2xl max-w-md w-full p-8 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-purple-500/10 to-transparent opacity-20 dark:opacity-30" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-lime-500/10 to-transparent opacity-20 dark:opacity-30" />
 
             <div className="relative z-10 flex flex-col gap-6">
               <motion.div
@@ -38,7 +38,7 @@ export const ExitModal = ({ showExitModal, setShowExitModal, isHost, handleExitC
                 <motion.div
                   whileHover={{ rotate: isHost ? [-5, 5, -5] : [0] }}
                   transition={{ type: "spring", stiffness: 300 }}
-                  className={`p-3 rounded-full ${isHost ? 'bg-red-500/10' : 'bg-purple-500/10'} mb-4`}
+                  className={`p-3 rounded-full ${isHost ? 'bg-red-500/10' : 'bg-lime-500/10'} mb-4`}
                 >
                   <img
                     src={isHost ? deletesvg : exitsvg}
@@ -73,7 +73,7 @@ export const ExitModal = ({ showExitModal, setShowExitModal, isHost, handleExitC
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={handleExitConfirm}
-                  className={`w-full py-3 rounded-xl ${isHost ? 'bg-red-600 hover:bg-red-700' : 'bg-purple-600 hover:bg-purple-700'} text-white font-medium flex items-center justify-center gap-2 transition-colors`}
+                  className={`w-full py-3 rounded-xl ${isHost ? 'bg-red-600 hover:bg-red-700' : 'bg-lime-800 hover:bg-lime-900'} text-white font-medium flex items-center justify-center gap-2 transition-colors`}
                 >
                   <img
                     src={isHost ? deletesvg : exitsvg}

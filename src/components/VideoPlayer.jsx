@@ -15,7 +15,7 @@ export const VideoPlayer = ({ youtubeVideo, handlePlayerReady, handleStateChange
       variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
       className="w-full rounded-lg"
     >
-      <div className='bg-white dark:bg-neutral-900 rounded-lg shadow-xl h-[40vh] sm:h-[50vh] md:h-[58vh] overflow-hidden'>
+      <div className="watch-player">
         <YouTube
           videoId={extractVideoId(youtubeVideo) || 'QucA4W4RBL0'}
           onReady={handlePlayerReady}
